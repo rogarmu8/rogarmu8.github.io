@@ -3,7 +3,7 @@ title: About me
 description: Spanish builder shipping end-to-end, Madrid
 ---
 
-I'm a Spanish builder who loves shipping little projects that make other people's lives easier. Co-founded [**100 Vibe Coding**](~/projects/100-vibe-coding.md) and [**NutrAI**](~/projects/nutrai.md). From ideation to paying customers, I like connecting with purpose-aligned people and getting things out the door.
+I'm a Spanish builder who loves shipping little projects that make other people's lives easier. Founding engineer at [**nutsh.io**](~/experience/nutsh-io.md); co-founded [**100 Vibe Coding**](~/projects/100-vibe-coding.md) and [**NutrAI**](~/projects/nutrai.md). From ideation to paying customers, I like connecting with purpose-aligned people and getting things out the door.
 
 ![Image](image.jpg)
 
@@ -11,7 +11,7 @@ I'm a Spanish builder who loves shipping little projects that make other people'
 
 Tinkerer since I was 6. Always wanted to be an inventor; computer science let me create without a budget. Based in Madrid (from Menorca, 2000). I like understanding how things work, simplifying real problems, and learning a bit more every day.
 
-Studied Computer Science at the Autonomous University of Madrid, with a year abroad at Utrecht University.
+Studied Computer Science at the Autonomous University of Madrid, with a year abroad at Utrecht University. I speak Spanish, Catalan, French and English.
 
 # What I've shipped
 
@@ -21,11 +21,12 @@ Studied Computer Science at the Autonomous University of Madrid, with a year abr
 
 # Day job
 
-Still building in two places:
-
 - **[Founding engineer @ nutsh.io](~/experience/nutsh-io.md)** (Dec 2025–present): Brain-AI Interface: embedded software, 3D, AI infra (SkyPilot), architecture, branding
-- **[AI Team Lead @ GMV](~/experience/gmv.md)** (2023–present): R&D on AI for European defense
+
+Before that:
+
+- **[AI Team Lead @ GMV](~/experience/gmv.md)** (2022–2026): R&D on AI for European defense
 
 # Outside the IDE
 
-I like building in general, from sewing bags to R/C submarines. Team sports (football, padel), scuba, ex-violinist. Practiced cardistry for three years and built a small community around it in Madrid.
+I like building in general, from sewing bags to R/C submarines. Team sports (football, padel), scuba, ex-violinist. Practiced cardistry for three years and built a small community around it in Madrid. Competed in plenty of hackathons, then helped organize HackSpain.
