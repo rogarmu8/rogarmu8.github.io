@@ -1,5 +1,5 @@
 ---
-order: 12
+order: 14
 title: "Fallen Dots"
 description: "Reflex mobile game: catch the dots, dodge the void. Built with GDevelop."
 ---

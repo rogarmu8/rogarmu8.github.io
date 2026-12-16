@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 7
 title: "stif.works"
 description: "AI matching for digital freelancers: built and validated in one week, then closed."
 ---

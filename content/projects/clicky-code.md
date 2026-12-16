@@ -1,5 +1,5 @@
 ---
-order: 11
+order: 13
 title: "Clicky Code"
 description: "Unity clicker with room decoration: idle progress meets cozy setup."
 ---

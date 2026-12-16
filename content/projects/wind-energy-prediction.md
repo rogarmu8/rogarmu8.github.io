@@ -1,5 +1,5 @@
 ---
-order: 4
+order: 6
 title: "Wind Energy Prediction"
 description: "Bachelor thesis: Deep Gaussian Processes for wind energy forecasting at Sotavento."
 ---

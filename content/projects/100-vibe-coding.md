@@ -1,5 +1,5 @@
 ---
-order: 1
+order: 3
 title: "100 Vibe Coding"
 description: "Co-founded AI coding challenges platform: PH #3 Product of the Day, ~2k MAU."
 ---

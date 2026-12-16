@@ -1,5 +1,5 @@
 ---
-order: 2
+order: 4
 title: "NutrAI"
 description: "Founded AI nutrition planning for pros: 40+ professionals on the product."
 ---

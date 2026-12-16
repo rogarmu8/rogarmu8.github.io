@@ -1,5 +1,5 @@
 ---
-order: 10
+order: 12
 title: "E-Ink Google Calendar"
 description: "ESP32 e-paper display that pulls the next 6 days from Google Calendar."
 ---

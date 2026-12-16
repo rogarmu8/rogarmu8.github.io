@@ -1,5 +1,5 @@
 ---
-order: 3
+order: 5
 title: "Kloom Studios"
 description: "Co-founded Smart Target: projector games for axe throwing & darts, live in 7+ countries."
 ---

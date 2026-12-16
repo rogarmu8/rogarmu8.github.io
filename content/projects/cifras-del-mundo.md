@@ -1,5 +1,5 @@
 ---
-order: 6
+order: 8
 title: "Cifras del Mundo"
 description: "Multiplayer numeric trivia about global stats: shipped in a weekend."
 ---
