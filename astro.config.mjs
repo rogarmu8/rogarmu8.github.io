@@ -1,7 +1,7 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://rogarmu8.github.io",
+  site: "https://romg.site",
   outDir: "docs",
   trailingSlash: "always",
 });
