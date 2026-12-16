@@ -1,0 +1,23 @@
+---
+import Shell from "../layouts/Shell.astro";
+import { loadAllContent } from "../lib/content";
+
+// One static page per route so clean URLs (/projects/<id>/) load directly.
+// Every page boots the same client app, which then routes on the pathname.
+export function getStaticPaths() {
+  const folderOf = (kind: string) => (kind === "project" ? "projects" : kind);
+  const notes = loadAllContent().filter((f) => f.kind !== "about");
+  return [
+    { params: { path: "projects" }, props: { title: "projects" } },
+    { params: { path: "experience" }, props: { title: "experience" } },
+    ...notes.map((f) => ({
+      params: { path: `${folderOf(f.kind)}/${f.id}` },
+      props: { title: f.title, description: f.description },
+    })),
+  ];
+}
+
+const { title, description } = Astro.props;
+---
+
+<Shell path={`/${Astro.params.path}/`} title={title} description={description} />

@@ -1,0 +1,74 @@
+---
+import { loadAllContent, buildSearchIndex } from "../lib/content";
+import "../styles/global.css";
+
+interface Props {
+  path?: string;
+  title?: string;
+  description?: string;
+}
+
+const DEFAULT_DESCRIPTION =
+  "Rómulo García — Spanish builder shipping end-to-end. Notes on what I build, all in markdown, navigable by keyboard.";
+const { path = "/", title, description } = Astro.props;
+const pageTitle = title ? `${title} · Rómulo García` : "Rómulo García";
+const pageDescription = description || DEFAULT_DESCRIPTION;
+const canonical = new URL(path, "https://romg.site").href;
+
+const files = loadAllContent();
+const searchIndex = buildSearchIndex(files);
+const payload = {
+  files,
+  searchIndex,
+  pluginCount: files.filter((f) => f.kind === "project").length,
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem("portfolio-theme");
+          const theme =
+            saved === "light" || saved === "dark"
+              ? saved
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script define:vars={{ payload }}>
+      window.__PORTFOLIO__ = payload;
+    </script>
+    <script>
+      import { bootApp } from "../scripts/app";
+      bootApp(document.getElementById("app"), window.__PORTFOLIO__);
+    </script>
+  </body>
+</html>

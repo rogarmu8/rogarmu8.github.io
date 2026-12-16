@@ -50,11 +50,12 @@ export function bootApp(root: HTMLElement, data: AppData) {
     f.kind === "about" ? "about" : f.kind === "experience" ? "experience" : "projects";
   const siblingsOf = (f: ContentFile) =>
     f.kind === "project" ? projects : f.kind === "experience" ? experience : about ? [about] : [];
-  const hrefOf = (f: ContentFile) => (f.kind === "about" ? "#/" : `#/${folderOf(f)}/${f.id}`);
+  const hrefOf = (f: ContentFile) => (f.kind === "about" ? "/" : `/${folderOf(f)}/${f.id}/`);
 
   const backlinks = computeBacklinks(data.files);
 
-  let route: Route = parseHash();
+  let route: Route = parseRoute();
+  if (route.name === "home" && window.location.pathname !== "/") history.replaceState(null, "", "/");
   let prevRoute: Route | null = null;
   let cursor = 0;
   let kbdActive = false;
@@ -84,8 +85,8 @@ export function bootApp(root: HTMLElement, data: AppData) {
 
   /* ---------------- routing ---------------- */
 
-  function parseHash(): Route {
-    const h = decodeURIComponent(window.location.hash.replace(/^#\/?/, "")).replace(/\/$/, "");
+  function parseRoute(): Route {
+    const h = decodeURIComponent(window.location.pathname).replace(/^\/+|\/+$/g, "");
     if (!h) return { name: "home" };
     const [folder, id] = h.split("/");
     if ((folder === "projects" || folder === "experience") && !id) return { name: "folder", folder };
@@ -102,14 +103,14 @@ export function bootApp(root: HTMLElement, data: AppData) {
       highlightQuery = null;
       highlightLine = null;
     }
-    if (window.location.hash === hash) onRoute();
-    else window.location.hash = hash;
+    if (window.location.pathname !== hash) history.pushState(null, "", hash);
+    onRoute();
   }
 
   function onRoute() {
     cursorMemory.set(routeKey(route), cursor);
     prevRoute = route;
-    route = parseHash();
+    route = parseRoute();
     sourceView = false;
     searchOpen = false;
     helpOpen = false;
@@ -127,10 +128,10 @@ export function bootApp(root: HTMLElement, data: AppData) {
   function goUp() {
     if (route.name === "note") {
       const f = filesById.get(route.id);
-      if (f && f.kind !== "about") return go(`#/${folderOf(f)}/`);
-      return go("#/");
+      if (f && f.kind !== "about") return go(`/${folderOf(f)}/`);
+      return go("/");
     }
-    if (route.name === "folder") return go("#/");
+    if (route.name === "folder") return go("/");
   }
 
   /* ---------------- theme ---------------- */
@@ -158,16 +159,16 @@ export function bootApp(root: HTMLElement, data: AppData) {
   /* ---------------- rendering ---------------- */
 
   function renderHeader() {
-    const crumbs: string[] = [`<a href="#/">~</a>`];
+    const crumbs: string[] = [`<a href="/">~</a>`];
     if (route.name === "folder") {
-      crumbs.push(`<a href="#/${route.folder}/" aria-current="page">${route.folder}</a>`);
+      crumbs.push(`<a href="/${route.folder}/" aria-current="page">${route.folder}</a>`);
     } else if (route.name === "note") {
       const f = filesById.get(route.id)!;
       const folder = folderOf(f);
       crumbs.push(
         folder === "about"
           ? `<span>about</span>`
-          : `<a href="#/${folder}/">${folder}</a>`,
+          : `<a href="/${folder}/">${folder}</a>`,
       );
       crumbs.push(`<a href="${hrefOf(f)}" aria-current="page">${escapeHtml(f.title)}</a>`);
     }
@@ -196,8 +197,8 @@ export function bootApp(root: HTMLElement, data: AppData) {
   function renderHome() {
     const [intro, rest] = about ? landingHtml(about) : ["", ""];
     const links = [
-      { href: "#/experience/", label: "experience" },
-      { href: "#/projects/", label: "projects" },
+      { href: "/experience/", label: "experience" },
+      { href: "/projects/", label: "projects" },
       { href: "https://github.com/rogarmu8", label: "github", external: true },
     ];
     return `
@@ -247,7 +248,7 @@ export function bootApp(root: HTMLElement, data: AppData) {
         <hgroup class="page-title note-title">
           <div class="title-row">
             <h1 class="article-title">${escapeHtml(f.title)}</h1>
-            ${f.kind === "about" ? "" : `<a href="#/${folderOf(f)}/" class="tag">${folderOf(f)}</a>`}
+            ${f.kind === "about" ? "" : `<a href="/${folderOf(f)}/" class="tag">${folderOf(f)}</a>`}
           </div>
           ${f.description ? `<p class="description">${desc}</p>` : ""}
         </hgroup>
@@ -690,13 +691,13 @@ export function bootApp(root: HTMLElement, data: AppData) {
       const a = (e.target as Element).closest?.("a[href]") as HTMLAnchorElement | null;
       if (!a) return;
       const href = a.getAttribute("href") ?? "";
-      if (href.startsWith("#") && !href.startsWith("#/")) {
+      if (href.startsWith("#")) {
         e.preventDefault();
         document.getElementById(href.slice(1))?.scrollIntoView({ behavior: "smooth", block: "start" });
         return;
       }
       const id = resolveNoteHref(href);
-      if (id && !href.startsWith("#/")) {
+      if (id) {
         e.preventDefault();
         go(hrefOf(filesById.get(id)!));
       }
@@ -814,9 +815,9 @@ export function bootApp(root: HTMLElement, data: AppData) {
       if (key === "g") jumpCursor("first");
       else if (key === "t") stepNote(1);
       else if (key === "T") stepNote(-1);
-      else if (key === "h") go("#/");
-      else if (key === "e") go("#/experience/");
-      else if (key === "p") go("#/projects/");
+      else if (key === "h") go("/");
+      else if (key === "e") go("/experience/");
+      else if (key === "p") go("/projects/");
       return;
     }
 
@@ -886,7 +887,17 @@ export function bootApp(root: HTMLElement, data: AppData) {
     setTheme(preferredTheme(), false);
   });
 
-  window.addEventListener("hashchange", onRoute);
+  window.addEventListener("popstate", onRoute);
+  // internal links navigate in place instead of reloading the page
+  document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = (e.target as Element).closest?.("a[href]") as HTMLAnchorElement | null;
+    if (!a || a.target || a.origin !== window.location.origin) return;
+    const href = a.getAttribute("href") ?? "";
+    if (!href.startsWith("/") || /\.[a-z0-9]+$/i.test(a.pathname)) return;
+    e.preventDefault();
+    go(a.pathname);
+  });
   window.addEventListener("keydown", onKeydown);
   window.addEventListener("mousemove", () => {
     if (!kbdActive) return;
