@@ -8,12 +8,12 @@ E-ink display that connects to Google Calendar, shows the next **6 days**, and r
 
 ![E-ink calendar display](cover.jpg)
 
-# Parts
+## Parts
 
 - [Waveshare E-Paper ESP32 Driver Board](https://www.waveshare.com/wiki/E-Paper_ESP32_Driver_Board)
 - [7.5" e-paper panel](https://www.waveshare.com/product/7.5inch-e-paper.htm)
 
-# How it works
+## How it works
 
 1. Google Apps Script reads the calendar and exposes the next days as HTML
 2. ESP32 fetches that payload

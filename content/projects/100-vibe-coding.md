@@ -12,7 +12,7 @@ Co-founded **100 Vibe Coding**: an AI-powered platform that teaches people to sh
 
 ![100 Vibe Coding challenges](cover.png)
 
-# Key Features
+## Key Features
 
 - **Progressive Challenges**: 100 challenges that adapt to how you code
 - **Sandbox Environment**: Test ideas and build in an interactive sandbox
@@ -20,7 +20,7 @@ Co-founded **100 Vibe Coding**: an AI-powered platform that teaches people to sh
 - **Gamified Experience**: A game-like path through the curriculum
 - **Project Showcase**: Browse what others have shipped with Vibe Coding
 
-# Getting Started
+## Getting Started
 
 Start with 10 free challenges, no credit card. Learn to use AI as a real building partner, not just a chat toy.
 

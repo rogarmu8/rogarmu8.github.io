@@ -8,7 +8,7 @@ description: "Stripe-native one-time payment referral system: pay once, run camp
 
 ![OneReferral](cover.jpg)
 
-# Key Features
+## Key Features
 
 - **Dashboard**: Manage customers, campaigns, and track progress with charts
 - **Diverse Campaigns**: Limited-duration discounts, stacking caps, multi-currency

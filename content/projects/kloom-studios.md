@@ -10,18 +10,18 @@ Co-founded **Kloom Studios**: **Smart Target**, a digital gaming system for axe 
 
 **Impact:** **7+ countries** · **100K+** players · **20+** games
 
-# How it works
+## How it works
 
 1. **Tablet app**: pick from 20+ games for all skill levels
 2. **Projector**: overlays the game on the physical target or dartboard
 3. **Play**: automatic score tracking, no calibration
 
-# Products
+## Products
 
 - **Axe throwing**: tic-tac-toe, battleship, trivia, 501, team challenges, tournaments, and more; sessions from 30 minutes to 2 hours
 - **Darts**: classic modes (501, cricket, around the clock, …) on any standard board
 
-# Why venues use it
+## Why venues use it
 
 - New games and seasonal templates without hardware swaps
 - Higher spend and better guest experience

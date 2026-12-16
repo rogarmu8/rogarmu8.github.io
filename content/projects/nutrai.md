@@ -10,7 +10,7 @@ Founded **NutrAI** as a solo build, an AI nutrition planning tool for nutritioni
 
 **Impact:** **40+ professionals** using the app after cold outreach · B2B product from zero to paying users
 
-# Key Features
+## Key Features
 
 - **AI Plan Generator**: Meal plans tailored to each client in seconds
 - **Extensive Meal Database**: Large meal library plus custom recipes

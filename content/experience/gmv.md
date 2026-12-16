@@ -8,7 +8,7 @@ description: "AI Team Lead: R&D for European defense, 2022–2026."
 
 Led R&D on AI implementations for **European defense** programs, from research prototypes to systems that had to hold up in production.
 
-# Focus
+## Focus
 
 - Led an AI engineering team end-to-end
 - Applied ML / computer vision in defense contexts

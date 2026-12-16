@@ -8,7 +8,7 @@ description: "Founding engineer: Brain-AI Interface, Dec 2025–present."
 
 nutsh is building a **Brain-AI Interface**: thought-prompted systems and a discreet everyday wearable so intent reaches AI without living only in text prompts.
 
-# What I work on
+## What I work on
 
 - **Embedded software**: firmware and on-device logic for the wearable hardware: sensors, realtime pipelines, and the glue between silicon and the product surface
 - **3D modeling**: product and enclosure geometry for the physical device
